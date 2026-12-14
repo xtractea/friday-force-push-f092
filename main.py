@@ -12,9 +12,15 @@ def confession() -> str:
     )
 
 
-if __name__ == "__main__":
+def file_report(cap: int = 200) -> None:
     import pathlib
 
+    text = confession()
+    assert len(text) <= cap, "post-incident report must fit one line"
     out = pathlib.Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(confession() + "\n", encoding="utf-8")
+    out.write_text(text + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    file_report()
